@@ -28,7 +28,7 @@
 
 ### Prepare a concrete policy task without an API account
 
-Run all five [offline task workflows](docs/POLITICAL_TASK_WORKFLOWS.md): resolution
+Run all five [offline task workflows](./POLITICAL_TASK_WORKFLOWS.md): resolution
 briefs, communiqué comparisons, mediation preparation, media framing review and
 HR applicability review. Inspect exact source passages and unresolved questions,
 then verify the saved outputs against the retained corpus.
@@ -55,7 +55,7 @@ and SQLite examples. It uses no API keys, external assets, analytics or model ca
 The small curated selection demonstrates structure and provenance, not complete
 coverage or verified political conclusions.
 
-For real source-linked data, run the [political semantic-layer example](docs/POLITICAL_SEMANTIC_LAYERS.md):
+For real source-linked data, run the [political semantic-layer example](./POLITICAL_SEMANTIC_LAYERS.md):
 UN resolutions, the Geneva communiqué, mediation guidance and attributed media
 wording become queryable records under policy, mediation, media and HR lenses.
 It includes recurring task recipes, source excerpts and hashes, JSON-LD, a local
@@ -73,7 +73,7 @@ The real-source packet retains whole records and their source/actor/concept
 references. Its receipt reports exact payload bytes, hashes, coverage and every
 omission. Use `--packet-only` for the exact bounded JSON; the inspection wrapper
 is larger. Selection uses question-word overlap, with no model calls or measured
-reasoning-quality claim. [Packet format and limits](docs/POLITICAL_SEMANTIC_LAYERS.md#compile-a-bounded-context-packet-from-these-real-sources).
+reasoning-quality claim. [Packet format and limits](./POLITICAL_SEMANTIC_LAYERS.md#compile-a-bounded-context-packet-from-these-real-sources).
 
 ### Run a source-linked context example without API keys
 
