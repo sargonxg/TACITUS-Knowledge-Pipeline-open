@@ -7,9 +7,31 @@ from .interchange import app_bundle, collection_diff
 from .selection import select_layer
 from .standards import standards_graph
 
+EXAMPLE = """examples:
+  build:
+    PYTHONPATH=src python -m tacitus_pipeline build \\
+      --input examples/assessment/collection.json \\
+      --ontology ontology/policy.json \\
+      --layer layers/assessment-evidence.json \\
+      --question "Map assessment evidence and review roles." \\
+      --output build/assessment
+  validate:
+    PYTHONPATH=src python -m tacitus_pipeline validate \\
+      --input examples/assessment/collection.json \\
+      --ontology ontology/policy.json
+  diff:
+    PYTHONPATH=src python -m tacitus_pipeline diff \\
+      --before examples/assessment/collection.json \\
+      --after examples/assessment/collection.json
+"""
+
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=EXAMPLE,
+    )
     parser.add_argument('command', choices=['build', 'validate', 'diff'], help='build outputs, validate one manifest, or diff two manifests')
     parser.add_argument('--input', type=Path, help='collection JSON for build/validate')
     parser.add_argument('--ontology', type=Path, help='ontology JSON for build/validate')
@@ -26,18 +48,19 @@ def main():
     try:
         if args.command == 'diff':
             if not args.before or not args.after:
-                parser.error('diff requires --before and --after')
+                parser.error('diff requires --before and --after collection manifests')
             result = collection_diff(load_collection(args.before), load_collection(args.after))
         else:
             if not args.input or not args.ontology:
-                parser.error('--input and --ontology are required')
+                parser.error(f'{args.command} requires --input and --ontology')
             data = load_collection(args.input)
             ontology = json.loads(args.ontology.read_text(encoding='utf-8'))
             sources, entities, statements = validate(data, ontology)
             result = {'valid': True, 'sources': len(sources), 'entities': len(entities), 'statements': len(statements), 'model_calls': 0}
             if args.command == 'build':
-                if not args.layer or not args.question or not args.output:
-                    parser.error('build requires --layer, --question and --output')
+                missing = [name for name, value in [('--layer', args.layer), ('--question', args.question), ('--output', args.output)] if not value]
+                if missing:
+                    parser.error('build requires --layer, --question and --output; missing: ' + ', '.join(missing))
                 layer = json.loads(args.layer.read_text(encoding='utf-8'))
                 explanation = None
                 if args.selection != 'authored':
