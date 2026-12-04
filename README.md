@@ -1,5 +1,7 @@
 # TACITUS Knowledge Pipeline
 
+[![CI](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/actions/workflows/policy-reference.yml/badge.svg)](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/actions/workflows/policy-reference.yml)
+
 <img src="docs/brand/tacitus-guide.v1.webp" width="59" height="88" align="right" alt="The TACITUS guide for reusable source-linked context">
 
 TACITUS experiments with infrastructure for better AI knowledge generation. Build reusable, source-linked context for a team: exact passages, authored interpretations, qualifications and work products, selected into a bounded capsule for a task. The goal is to keep the context a teammate or agent needs when work continues.
