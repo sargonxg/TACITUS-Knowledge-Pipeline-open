@@ -35,7 +35,7 @@ Python 3.11+. The reference path uses the standard library and makes zero model 
 ```sh
 git clone https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open.git
 cd TACITUS-Knowledge-Pipeline-open/reference-pipeline
-PYTHONPATH=src python -m tacitus_pipeline build \
+PYTHONPATH=src python3 -m tacitus_pipeline build \
   --input examples/team-handoff/collection.json \
   --ontology ontology/team-knowledge.json \
   --layer layers/team-handoff.json \
@@ -66,11 +66,11 @@ Node 24+, with no package dependencies. [Setup, data boundaries and testing limi
 
 ```sh
 cd reference-pipeline
-PYTHONPATH=src python -m unittest discover -s tests -v
-python benchmarks/run.py
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 benchmarks/run.py
 ```
 
-[Format and import guide](reference-pipeline/docs/app-import.md) · [Ontology](reference-pipeline/docs/ontology.md) · [Task layers](reference-pipeline/docs/semantic-layers.md) · [Model evaluation protocol](reference-pipeline/benchmarks/model-evaluation-plan.json)
+[10-minute tour](docs/TOUR.md) · [Format and import guide](reference-pipeline/docs/app-import.md) · [Ontology](reference-pipeline/docs/ontology.md) · [Task layers](reference-pipeline/docs/semantic-layers.md) · [Model evaluation protocol](reference-pipeline/benchmarks/model-evaluation-plan.json)
 
 The assembly measurements concern retained evidence, selection and byte budgets. The earlier model comparison was mixed. A new quality or workflow-efficiency result requires matched model runs and human review.
 
@@ -90,12 +90,12 @@ Original code is Apache-2.0. Source documents retain their original attribution 
 Python 3.11+ and Node.js 20+ are sufficient to verify the released artifacts, source spans, graph extraction and score replay. No model calls, credentials, package installation or PDF build tools are required for these checks.
 
 ```sh
-python research/context-capsules/v1/verify.py
-python research/context-capsules/v1.1/verify.py
-python research/wind-tunnel-methodology/v1/verify.py
-python research/wind-tunnel-methodology/v1.1/verify.py
-python research/ai-governance-source-map/v1/verify.py
-python research/ai-governance-source-map/v2/verify.py
+python3 research/context-capsules/v1/verify.py
+python3 research/context-capsules/v1.1/verify.py
+python3 research/wind-tunnel-methodology/v1/verify.py
+python3 research/wind-tunnel-methodology/v1.1/verify.py
+python3 research/ai-governance-source-map/v1/verify.py
+python3 research/ai-governance-source-map/v2/verify.py
 ```
 
 [CI](.github/workflows/context-proposal.yml) runs these checks for research changes. The paper manifests preserve publication hashes and source identities. The atlas verifiers rebuild records and links from pinned official sources and check exact text offsets, relation constraints, counts and cross-instrument scope. Version 2 additionally verifies complete judgment paragraph sequences, historical dates and operative outcomes, editorial-route separation, and immutable v1 file/record preservation. Rebuilding typeset PDFs requires the optional toolchain documented with each paper.

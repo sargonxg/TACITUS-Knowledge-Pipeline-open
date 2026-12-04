@@ -3,7 +3,7 @@ pretty_name: TACITUS Context Capsules
 language: en
 license: other
 license_name: original-eu-source-terms
-license_link: RIGHTS.md
+license_link: ../../ai-governance-source-map/v2/RIGHTS.md
 size_categories:
 - 1K<n<10K
 task_categories:
@@ -63,4 +63,4 @@ TACITUS App lets a team attach its sources, capsules and artefacts to conversati
 
 Four adopted EU instruments and three historical CJEU judgments retain their official URLs, dates, editions and hashes. They are frozen English-language snapshots, not current consolidated law. The judgments are translations. Reading routes are TACITUS-authored guidance; they do not establish applicability or legal-expert approval. Lexical references and defined-term mentions are incomplete and do not establish entailment or synonymy.
 
-Original source terms, attribution and qualifications remain in [RIGHTS.md](RIGHTS.md) and the source metadata. The official texts are not relicensed under the software's license. Keep these terms and limitations with reused material. There are no train/test efficacy labels or independent human annotations in this dataset. An evaluation of generation quality needs matched questions, baselines, full costs and domain review.
+Original source terms, attribution and qualifications remain in [RIGHTS.md](../../ai-governance-source-map/v2/RIGHTS.md) and the source metadata. The official texts are not relicensed under the software's license. Keep these terms and limitations with reused material. There are no train/test efficacy labels or independent human annotations in this dataset. An evaluation of generation quality needs matched questions, baselines, full costs and domain review.

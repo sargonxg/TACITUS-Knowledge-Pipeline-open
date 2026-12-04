@@ -13,7 +13,7 @@ Python 3.11+. No dependencies, credentials, database service or model provider r
 ```sh
 git clone https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open.git
 cd TACITUS-Knowledge-Pipeline-open/reference-pipeline
-PYTHONPATH=src python -m tacitus_pipeline build \
+PYTHONPATH=src python3 -m tacitus_pipeline build \
   --input examples/assessment/collection.json \
   --ontology ontology/policy.json \
   --layer layers/assessment-evidence.json \
@@ -23,7 +23,7 @@ PYTHONPATH=src python -m tacitus_pipeline build \
 
 The example maps original adopted EU AI Act/GDPR passages to a specific assessment-coordination question. It preserves the conditional FRIA/DPIA relationship, the DPO designation condition and the separate AI Office template role. The mappings are authored proposals. Current legal status, applicability and the actual system need separate review.
 
-Inspect `build/assessment/brief.md`, then `capsule.json` and its receipt. Existing output files require an explicit `--force` to overwrite. Optional editable installation: `python -m pip install -e .`; this project is not claimed to be published on PyPI.
+Inspect `build/assessment/brief.md`, then `capsule.json` and its receipt. Existing output files require an explicit `--force` to overwrite. Optional editable installation: `python3 -m pip install -e .`; this project is not claimed to be published on PyPI.
 
 ## What the code builds
 
@@ -57,8 +57,8 @@ The offline build above makes no model calls. For explicit generation with Cloud
 ## Verify
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests -v
-python benchmarks/run.py
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 benchmarks/run.py
 ```
 
 Tests cover source and span tampering, lost declared qualifiers, stale versions, invalid relation types, missing references, review-state promotion, duplicate editions, byte limits, Unicode offsets and overwrite refusal. GitHub Actions runs the same credential-free path.
