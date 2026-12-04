@@ -22,7 +22,7 @@ jobs:
           - wind-tunnel-methodology/v1.1
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - uses: actions/setup-node@v4
@@ -41,7 +41,7 @@ jobs:
         edition: [v1, v2]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Verify deterministic extraction, exact source spans and typed links
