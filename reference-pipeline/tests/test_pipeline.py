@@ -68,4 +68,25 @@ class PipelineTests(unittest.TestCase):
         c['statement_ids'].append('missing')
         with self.assertRaises(PipelineError):run(layer=c)
 
+    def test_load_collection_rejects_non_list_sources(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            bad = root / 'bad.json'
+            bad.write_text(json.dumps({'sources': 'bad'}), encoding='utf-8')
+            with self.assertRaises(PipelineError):
+                load_collection(bad)
+
+    def test_load_collection_rejects_non_mapping_source_and_non_string_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'source.txt').write_text('text', encoding='utf-8')
+            not_mapping = root / 'not-mapping.json'
+            not_mapping.write_text(json.dumps({'sources': ['bad']}), encoding='utf-8')
+            with self.assertRaises(PipelineError):
+                load_collection(not_mapping)
+            non_string_path = root / 'non-string-path.json'
+            non_string_path.write_text(json.dumps({'sources': [{'id': 's1', 'file': 5}]}), encoding='utf-8')
+            with self.assertRaises(PipelineError):
+                load_collection(non_string_path)
+
 if __name__=='__main__':unittest.main()

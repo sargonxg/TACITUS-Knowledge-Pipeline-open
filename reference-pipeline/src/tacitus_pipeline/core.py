@@ -36,8 +36,16 @@ def load_collection(path):
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise PipelineError("The collection must be a JSON object.")
-    for source in data.get("sources", []):
-        relative = Path(source.get("file", ""))
+    sources = data.get("sources")
+    if not isinstance(sources, list):
+        raise PipelineError("Use identified source records.")
+    for source in sources:
+        if not isinstance(source, dict):
+            raise PipelineError("Use identified source records.")
+        file_name = source.get("file", "")
+        if not isinstance(file_name, str):
+            raise PipelineError("Each source file path must be a string.")
+        relative = Path(file_name)
         target = (path.parent / relative).resolve()
         if relative.is_absolute() or not target.is_relative_to(path.parent) or not target.is_file():
             raise PipelineError("Source files must remain inside the manifest directory.")
