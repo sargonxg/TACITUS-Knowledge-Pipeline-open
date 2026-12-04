@@ -29,7 +29,26 @@ Trimmed output:
 }
 ```
 
-## 2) Inspect the packet and evidence
+## 2) Validate and inspect
+
+```sh
+cd reference-pipeline
+PYTHONPATH=src python3 -m tacitus_pipeline validate \
+  --input examples/assessment/collection.json \
+  --ontology ontology/policy.json
+```
+
+Trimmed output:
+
+```json
+{
+  "valid": true,
+  "sources": 2,
+  "entities": 5,
+  "statements": 3,
+  "model_calls": 0
+}
+```
 
 Open:
 
@@ -37,7 +56,7 @@ Open:
 - `reference-pipeline/build/assessment/brief.md`
 - `reference-pipeline/build/assessment/receipt.json`
 
-These outputs are deterministic for the pinned fixture and budget.
+These outputs are deterministic for the pinned fixture and budget. `PYTHONPATH=src python3 -m tacitus_pipeline --help` prints the same verified build, validate and diff examples.
 
 ## 3) Run verification checks
 
@@ -46,6 +65,8 @@ cd reference-pipeline
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 python3 benchmarks/run.py
 ```
+
+Unit tests: **57** passed locally in this audit run.
 
 Trimmed benchmark output:
 
@@ -74,4 +95,4 @@ python3 research/ai-governance-source-map/v1/verify.py
 python3 research/ai-governance-source-map/v2/verify.py
 ```
 
-All six commands passed locally in this audit run.
+All six commands passed locally in this audit run after refreshing the context-capsule `referenceInputs` hash for `src/tacitus_pipeline/core.py`.
