@@ -1,5 +1,7 @@
 # TACITUS Knowledge Pipeline
 
+[Advantage](docs/ADVANTAGE.md) · [Golden path](docs/GOLDEN_PATH.md) · [Tour](docs/TOUR.md)
+
 [![CI](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/actions/workflows/policy-reference.yml/badge.svg)](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/actions/workflows/policy-reference.yml)
 
 <img src="docs/brand/tacitus-guide.v1.webp" width="59" height="88" align="right" alt="The TACITUS guide for reusable source-linked context">
