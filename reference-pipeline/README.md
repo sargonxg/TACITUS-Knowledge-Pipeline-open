@@ -6,6 +6,8 @@ Build a source-linked knowledge graph, apply a task layer and prepare bounded co
 
 [Website](https://tacitus.me/) · [TACITUS organization](https://github.com/TACITUS-me) · [LinkedIn](https://www.linkedin.com/company/tacitus-me) · [Benchmark plan](benchmarks/model-evaluation-plan.json)
 
+**Golden path:** [Syria negotiation → Workbench policy import](../docs/GOLDEN_PATH.md) — `bash scripts/golden_path_syria.sh` builds the context, replays the recorded agent, and prints the files to open next (including `workflow-result.json` for Workbench).
+
 ## Run a useful example
 
 Python 3.11+. No dependencies, credentials, database service or model provider required.

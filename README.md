@@ -8,6 +8,8 @@ TACITUS experiments with infrastructure for better AI knowledge generation. Buil
 
 [Company](https://tacitus.me/) · [App](https://app.tacitus.me/) · [TACITUS on GitHub](https://github.com/TACITUS-me) · [Giuliocc on Hugging Face](https://huggingface.co/Giuliocc)
 
+**Golden path (Syria → Workbench):** [docs/GOLDEN_PATH.md](docs/GOLDEN_PATH.md) · run `reference-pipeline/scripts/golden_path_syria.sh` · inspect citations in [tacitus-workbench](https://github.com/sargonxg/tacitus-workbench/blob/main/docs/GOLDEN_PATH.md)
+
 ## Use the pipeline in Conversation
 
 Sign in to TACITUS, ask a question and attach a capsule, artefact or source. Exact versions travel with the request. Open an answer's citations to check its wording, then save the answer and passages together for reuse. [Open TACITUS App](https://app.tacitus.me/) · [Technology and method](https://tacitus.me/structures/#source-map) · [Reference implementation](reference-pipeline/)
@@ -72,7 +74,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 python3 benchmarks/run.py
 ```
 
-[10-minute tour](docs/TOUR.md) · [Format and import guide](reference-pipeline/docs/app-import.md) · [Ontology](reference-pipeline/docs/ontology.md) · [Task layers](reference-pipeline/docs/semantic-layers.md) · [Model evaluation protocol](reference-pipeline/benchmarks/model-evaluation-plan.json)
+[Golden path](docs/GOLDEN_PATH.md) · [10-minute tour](docs/TOUR.md) · [Format and import guide](reference-pipeline/docs/app-import.md) · [Ontology](reference-pipeline/docs/ontology.md) · [Task layers](reference-pipeline/docs/semantic-layers.md) · [Model evaluation protocol](reference-pipeline/benchmarks/model-evaluation-plan.json)
 
 The assembly measurements concern retained evidence, selection and byte budgets. The earlier model comparison was mixed. A new quality or workflow-efficiency result requires matched model runs and human review.
 
