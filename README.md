@@ -12,6 +12,16 @@ TACITUS experiments with infrastructure for better AI knowledge generation. Buil
 
 **Golden path (Syria → Workbench):** [docs/GOLDEN_PATH.md](docs/GOLDEN_PATH.md) · run `reference-pipeline/scripts/golden_path_syria.sh` · inspect citations in [tacitus-workbench](https://github.com/sargonxg/tacitus-workbench/blob/main/docs/GOLDEN_PATH.md)
 
+### Verified golden-path receipt (no secrets)
+
+From `bash reference-pipeline/scripts/golden_path_syria.sh` (historical UNSCR 2254 fixture, recorded agent replay):
+
+- build receipt: `model_calls: 0`, `context_sha256: aed0bd3b9192ca09f9a5a91b4affa1d7448d418f4bb71aa6550f16e7a352c287`
+- then open the exported `workflow-result.json` in Workbench Policy briefing (`?mode=workflow`)
+
+Full command list and bindings: [docs/GOLDEN_PATH.md](docs/GOLDEN_PATH.md).
+
+
 ## Use the pipeline in Conversation
 
 Sign in to TACITUS, ask a question and attach a capsule, artefact or source. Exact versions travel with the request. Open an answer's citations to check its wording, then save the answer and passages together for reuse. [Open TACITUS App](https://app.tacitus.me/) · [Technology and method](https://tacitus.me/structures/#source-map) · [Reference implementation](reference-pipeline/)
