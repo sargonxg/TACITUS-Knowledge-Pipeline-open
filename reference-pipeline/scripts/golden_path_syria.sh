@@ -62,6 +62,16 @@ print(json.dumps({
 same = Path("build/syria-agent/step-2/workflow-result.json").read_bytes() == committed.read_bytes()
 print()
 print(f"replay matches committed agent-step-2/workflow-result.json: {same}")
+if not same:
+    raise SystemExit("Golden path replay drift: generated workflow differs from the recorded fixture")
+if receipt["model_calls"] != 0:
+    raise SystemExit("Golden path must not make live model calls")
+if result["run"]["model_calls"] != 2:
+    raise SystemExit("Unexpected number of recorded steps")
+if receipt["context_sha256"] != result["run"]["context_sha256"]:
+    raise SystemExit("Replay context does not match the compiled context")
+if result["artifact"]["review_state"] != "draft_for_human_review":
+    raise SystemExit("Recorded draft must retain its human-review boundary")
 PY
 
 cat <<'EOF'

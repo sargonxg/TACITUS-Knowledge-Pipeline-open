@@ -30,3 +30,7 @@ jobs:
           PYTHONPATH=src python examples/citation-guidance/compile.py --output build/citation-guidance
           cmp examples/citation-guidance/proof.json build/citation-guidance/proof.json
           diff -r examples/citation-guidance/compiled build/citation-guidance/compiled
+
+      - name: Enforce recorded Syria golden path
+        working-directory: reference-pipeline
+        run: bash scripts/golden_path_syria.sh
