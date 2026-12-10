@@ -16,7 +16,7 @@ faiss-cpu>=1.7.4
 pydantic>=2.5.0
 
 # Entity Resolution
-rapidfuzz>=3.5.0
+rapidfuzz>=3.14.7
 
 # Graph Analysis
 networkx>=3.2.0
